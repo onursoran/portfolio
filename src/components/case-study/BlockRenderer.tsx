@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ArrowRight, ArrowUpRight, Check, Circle, CircleDot, Copy, ImageIcon, Info } from 'lucide-react';
+import { AlertTriangle, ArrowRight, ArrowUpRight, Check, ChevronDown, Circle, CircleDot, Copy, ImageIcon, Info } from 'lucide-react';
 import type { Block, Milestone } from '../../data/types';
 import { getProject } from '../../data/projects';
 import { isSet } from '../../lib/asset';
@@ -8,6 +8,9 @@ import { plainMath, renderInline, renderMath } from '../../lib/format';
 import { Figure } from '../media/Figure';
 import { Gallery } from '../media/Gallery';
 import { FrictionCircleDemo } from '../demo/FrictionCircleDemo';
+import { BrakeBiasDemo } from '../demo/BrakeBiasDemo';
+import { BrakeBiasArchitecture } from '../demo/BrakeBiasArchitecture';
+import { SchematicViewer } from '../media/SchematicViewer';
 import { InstagramEmbed } from './InstagramEmbed';
 import { ProjectVisual } from '../visuals/ProjectVisual';
 import { StatRow } from '../ui/Primitives';
@@ -219,7 +222,39 @@ export function BlockRenderer({ block }: { block: Block }) {
       );
 
     case 'demo':
+      if (block.demo === 'brake-bias-system') return <BrakeBiasDemo />;
+      if (block.demo === 'brake-bias-architecture') return <BrakeBiasArchitecture />;
       return <FrictionCircleDemo />;
+
+    case 'subheading':
+      return <h3 className="case-subheading">{block.text}</h3>;
+
+    case 'question':
+      return (
+        <p className="question-block">
+          <span className="question-block__mark" aria-hidden="true">?</span>
+          <span>{block.text}</span>
+        </p>
+      );
+
+    case 'expandable':
+      return (
+        <details className="expand">
+          <summary className="expand__summary">
+            {block.meta && <span className="expand__meta">{block.meta}</span>}
+            <span className="expand__title">{block.summary}</span>
+            <ChevronDown size={18} aria-hidden="true" className="expand__icon" />
+          </summary>
+          <div className="expand__body">
+            {block.blocks.map((b, i) => (
+              <BlockRenderer key={i} block={b} />
+            ))}
+          </div>
+        </details>
+      );
+
+    case 'schematics':
+      return <SchematicViewer items={block.items} />;
 
     case 'instagram':
       return <InstagramEmbed postId={block.postId} caption={block.caption} />;

@@ -1,6 +1,7 @@
 import type { Cover, VisualId } from '../../data/types';
 import { Figure } from '../media/Figure';
-import { BrakeBiasConcept } from './BrakeBiasConcept';
+import { BrakeBiasMechanism } from './BrakeBiasMechanism';
+import { ControlLoopDiagram } from './ControlLoopDiagram';
 import { FrictionCircleSchematic } from './FrictionCircleSchematic';
 
 function SoranRacingStats() {
@@ -29,8 +30,10 @@ function SoranRacingStats() {
 /** Registry of code-drawn visuals referenced from data by id. */
 export function ProjectVisual({ visual, variant = 'cover' }: { visual: VisualId; variant?: 'cover' | 'inline' }) {
   switch (visual) {
-    case 'brake-bias-concept':
-      return <BrakeBiasConcept className={variant === 'cover' ? 'diagram--cover' : ''} />;
+    case 'brake-bias-mechanism':
+      return <BrakeBiasMechanism labels={variant !== 'cover'} className={variant === 'cover' ? 'bbm--cover' : ''} />;
+    case 'brake-bias-control-loop':
+      return <ControlLoopDiagram />;
     case 'friction-circle':
       return <FrictionCircleSchematic variant={variant === 'cover' ? 'cover' : 'hero'} />;
     case 'soran-racing-stats':

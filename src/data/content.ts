@@ -57,14 +57,14 @@ export const motorsport: MotorsportEntry[] = [
   },
   {
     organization: 'Western Formula Racing',
-    role: '2027 Recruitment Project',
-    context: 'Formula SAE · Western University',
+    role: 'Team Lead — Brake Bias Recruitment Project',
+    context: 'Formula SAE · Western University · Sept 2026 – present',
     description:
-      'My recruitment project is an electromechanical brake-bias adjuster for the team’s Formula SAE car: a small actuator that turns the existing Tilton cable adjuster, packaged inside the current pedal box.',
+      'I’m team lead on the 2027 brake-bias recruitment project, an electromechanical system for adjusting brake bias: steering-wheel buttons and a custom controller drive a stepper motor that turns the car’s existing Tilton cable adjuster, while the brakes themselves stay fully mechanical.',
     highlights: [
-      'Researching actuator selection, torque and travel requirements, and position feedback.',
-      'Investigating braking configurations, wheel-lockup behaviour and yaw stability.',
-      'Reviewing FSAE braking regulations, brake-by-wire restrictions and fail-safe requirements.',
+      'Designing the controller schematic in Altium Designer: an STM32G0B1CBT6 microcontroller and a DRV8825 stepper driver.',
+      'Working through actuator selection, position feedback, manual fallback and failure modes.',
+      'Researching braking configurations, wheel lockup, yaw stability and the FSAE braking rules.',
     ],
     projectSlug: 'electromechanical-brake-bias',
   },
@@ -99,6 +99,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'NumPy', appliedIn: 'vehicle-dynamics-simulator' },
       { name: 'Matplotlib', appliedIn: 'vehicle-dynamics-simulator' },
       { name: 'Visual Studio Code' },
+      { name: 'Altium Designer', appliedIn: 'electromechanical-brake-bias' },
     ],
   },
   {
@@ -111,6 +112,11 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Parametric analysis', appliedIn: 'vehicle-dynamics-simulator' },
       { name: 'Engineering data visualization', appliedIn: 'vehicle-dynamics-simulator' },
       { name: 'Brake-system research', appliedIn: 'electromechanical-brake-bias' },
+      { name: 'Electrical schematic design', appliedIn: 'electromechanical-brake-bias' },
+      { name: 'Embedded hardware design', appliedIn: 'electromechanical-brake-bias' },
+      { name: 'Motor driver circuitry', appliedIn: 'electromechanical-brake-bias' },
+      { name: 'Electromechanical system design', appliedIn: 'electromechanical-brake-bias' },
+      { name: 'Component selection', appliedIn: 'electromechanical-brake-bias' },
     ],
   },
   {

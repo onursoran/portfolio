@@ -81,7 +81,7 @@ function CaseStudy({ project }: { project: Project }) {
               <StatusBadge status={project.status} />
               {project.organization && <p className="case-hero__org">{project.organization}</p>}
               <h1 className="case-hero__title">{project.title}</h1>
-              <p className="case-hero__summary">{project.summary}</p>
+              <p className="case-hero__summary">{project.intro ?? project.summary}</p>
               <TagList tags={project.tags} />
               {isSet(project.repoUrl) && (
                 <div className="case-hero__actions">

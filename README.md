@@ -17,7 +17,7 @@ A Python lap-time simulator with a four-wheel vehicle model and combined tire-gr
 `Python` `NumPy` `Matplotlib` `Vehicle dynamics`
 
 ### [Electromechanical Brake Bias System](https://onursoran.github.io/portfolio/projects/electromechanical-brake-bias) · Western Formula Racing
-Research and system design for an electromechanical brake-bias adjuster that drives the car’s existing cable adjuster, integrating mechanical, electrical and firmware components within the current pedal-box packaging. *In progress.*
+I lead this recruitment project: steering-wheel buttons and a custom STM32 + DRV8825 controller (schematic in Altium Designer) drive a stepper motor that turns the car’s existing Tilton cable adjuster, while the brakes stay fully mechanical. *In progress: schematic development and mechanical design.*
 `Mechanical design` `Mechatronics` `Brake systems`
 
 ### [Soran Racing](https://onursoran.github.io/portfolio/projects/soran-racing) · Founder & Team Principal

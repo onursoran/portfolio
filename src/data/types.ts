@@ -29,7 +29,30 @@ export interface Media {
 }
 
 /** Original, code-drawn visuals that can be used as covers or inline diagrams. */
-export type VisualId = 'brake-bias-concept' | 'friction-circle' | 'soran-racing-stats';
+export type VisualId = 'brake-bias-mechanism' | 'brake-bias-control-loop' | 'friction-circle' | 'soran-racing-stats';
+
+/** Interactive demos rendered by `{ type: 'demo' }` blocks. */
+export type DemoId = 'friction-circle' | 'brake-bias-system' | 'brake-bias-architecture';
+
+/**
+ * One authentic schematic screenshot or export for the schematic viewer.
+ * Only add files the owner has supplied and is allowed to publish.
+ */
+export interface SchematicItem {
+  /** Gallery category, e.g. "Microcontroller". Items are grouped and filtered by this. */
+  category: string;
+  title: string;
+  /** Image. Items without `src` are hidden from the public site. */
+  media: Media;
+  /** What the circuit does. */
+  what: string;
+  /** Why it is needed. */
+  why: string;
+  /** Which engineering problem it addresses. */
+  problem: string;
+  /** Optional numbered markers; x and y are percentages of the image size (0–100). */
+  annotations?: { x: number; y: number; text: string }[];
+}
 
 export type PastelColor = 'peach' | 'mint' | 'sky' | 'butter' | 'lilac';
 
@@ -93,7 +116,15 @@ export type Block =
   | { type: 'facts'; items: { label: string; value: string }[] }
   | { type: 'pipeline'; steps: PipelineStep[] }
   | { type: 'diagram'; visual: VisualId; caption?: string }
-  | { type: 'demo'; demo: 'friction-circle' }
+  | { type: 'demo'; demo: DemoId }
+  /** Small heading inside a section. */
+  | { type: 'subheading'; text: string }
+  /** A highlighted engineering question. */
+  | { type: 'question'; text: string }
+  /** Collapsible card for progressive disclosure; `meta` is a short label shown beside the summary. */
+  | { type: 'expandable'; summary: string; meta?: string; blocks: Block[] }
+  /** Schematic viewer. Renders nothing until at least one item has an image. */
+  | { type: 'schematics'; items: SchematicItem[] }
   /** Instagram post embed; postId is the code in instagram.com/p/<postId>/. */
   | { type: 'instagram'; postId: string; caption?: string }
   | { type: 'related'; slug: string; text: string };
@@ -112,7 +143,10 @@ export interface Project {
   title: string;
   organization?: string;
   category: string;
+  /** Short description for the project card and page meta. */
   summary: string;
+  /** Longer introduction at the top of the case study (falls back to `summary`). */
+  intro?: string;
   status: ProjectStatus;
   role: string;
   context?: string;

@@ -3273,3 +3273,1045 @@ h4 {
     max-width: 240px;
   }
 }
+
+/* 14. Brake-bias case study: demo, architecture, decisions, schematics ------ */
+.bbm,
+.bbd,
+.arch,
+.loop-diagram {
+  --elec: #3a78c2;
+  --rot: #c98208;
+}
+
+.case-subheading {
+  margin-top: 0.5rem;
+  font-size: 1.18rem;
+}
+
+.question-block {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 18px;
+  background: var(--peach);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.question-block__mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+/* Expandable cards */
+.expand {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-elev);
+}
+
+.expand__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.expand__summary::-webkit-details-marker {
+  display: none;
+}
+
+.expand__summary:hover .expand__title {
+  color: var(--accent);
+}
+
+.expand__summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 18px;
+}
+
+.expand__meta {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.expand__title {
+  flex: 1;
+  transition: color 0.2s var(--ease);
+}
+
+.expand__icon {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.2s var(--ease);
+}
+
+.expand[open] .expand__icon {
+  transform: rotate(180deg);
+}
+
+.expand__body {
+  display: grid;
+  gap: 1rem;
+  padding: 0 1.2rem 1.2rem;
+}
+
+/* Mechanism drawing */
+.bbm {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bbm--cover {
+  max-height: 300px;
+}
+
+.bbm-part.is-clickable {
+  cursor: pointer;
+}
+
+.bbm-part.is-selected {
+  filter: drop-shadow(0 0 5px rgba(196, 68, 47, 0.6));
+}
+
+.bbm-hit {
+  fill: transparent;
+}
+
+.bbm-hit-line {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 22;
+}
+
+.bbm-wheel {
+  fill: #3b2f2f;
+}
+
+.bbm-wheel-display {
+  fill: #1f1919;
+}
+
+.bbm-display-text {
+  font: 800 10px var(--font-sans);
+  fill: #ffd9a8;
+}
+
+.bbm-btn {
+  fill: #fff2c7;
+  stroke: #e3c3ae;
+  stroke-width: 1.5;
+  transition: fill 0.2s var(--ease);
+}
+
+.bbm-btn.is-on {
+  fill: var(--elec);
+}
+
+.bbm-btn-text {
+  font: 800 10px var(--font-sans);
+  fill: #3b2f2f;
+  pointer-events: none;
+}
+
+.bbm-wire {
+  fill: none;
+  stroke: #cdbcb0;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke 0.2s var(--ease);
+}
+
+.bbm-wire--thin {
+  stroke-width: 1.6;
+}
+
+.bbm-wire.is-live {
+  stroke: var(--elec);
+  stroke-dasharray: 6 5;
+  animation: bbm-flow 0.5s linear infinite;
+}
+
+@keyframes bbm-flow {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+
+.bbm-box {
+  fill: var(--bg-elev-2);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  transition: fill 0.2s var(--ease), stroke 0.2s var(--ease);
+}
+
+.bbm-box.is-live {
+  fill: #e7f1fc;
+  stroke: var(--elec);
+}
+
+.bbm-pin {
+  stroke: #b9a598;
+  stroke-width: 2;
+}
+
+.bbm-chip-text {
+  font: 800 13px var(--font-sans);
+  fill: var(--text);
+}
+
+.bbm-chip-sub {
+  font: 600 9.5px var(--font-sans);
+  fill: var(--muted);
+}
+
+.bbm-motor {
+  fill: #ece6e1;
+  stroke: #b9a598;
+  stroke-width: 1.5;
+  transition: stroke 0.2s var(--ease);
+}
+
+.bbm-motor.is-live {
+  stroke: var(--rot);
+  stroke-width: 2.5;
+}
+
+.bbm-motor-face {
+  fill: #d9cfc8;
+}
+
+.bbm-rotor-disc {
+  fill: #f7f1ec;
+  stroke: #b9a598;
+}
+
+.bbm-rotor-mark {
+  stroke: var(--rot);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.bbm-rotor-hub {
+  fill: #8b7873;
+}
+
+.bbm-shaft {
+  fill: #b9a598;
+}
+
+.bbm-coupler {
+  fill: #8b7873;
+}
+
+.bbm-cable-sheath {
+  fill: none;
+  stroke: #e3c3ae;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.bbm-cable-core {
+  fill: none;
+  stroke: #c9a27c;
+  stroke-width: 3;
+  stroke-dasharray: 7 7;
+}
+
+.bbm-cable-core.is-turning {
+  stroke: var(--rot);
+  animation: bbm-spin 0.35s linear infinite;
+}
+
+.bbm-cable-core.is-turning.is-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes bbm-spin {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.bbm-reservoir {
+  fill: #fff6ee;
+  stroke: #c9b8ad;
+}
+
+.bbm-mc {
+  fill: #e6dcd5;
+  stroke: #a8968b;
+  stroke-width: 1.5;
+}
+
+.bbm-mc-line {
+  stroke: #a8968b;
+}
+
+.bbm-hydraulic {
+  fill: none;
+  stroke: #a8968b;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.bbm-pushrod {
+  stroke: #7d6b65;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.bbm-bar {
+  fill: #a8968b;
+  transition: fill 0.2s var(--ease);
+}
+
+.bbm-bar.is-loaded {
+  fill: var(--accent);
+}
+
+.bbm-thread-bg {
+  fill: #c9b8ad;
+}
+
+.bbm-thread-line {
+  stroke: #8b7873;
+  stroke-width: 1;
+}
+
+.bbm-rod {
+  fill: #8b7873;
+}
+
+.bbm-clevis {
+  fill: #fff;
+  stroke: #7d6b65;
+  stroke-width: 2;
+}
+
+.bbm-pedal {
+  fill: #5f4f4b;
+}
+
+.bbm-pedal-pad {
+  fill: #3b2f2f;
+}
+
+.bbm-pivot {
+  fill: #fff2c7;
+  stroke: #5f4f4b;
+  stroke-width: 2;
+}
+
+.bbm-pivot-core {
+  fill: #5f4f4b;
+}
+
+.bbm-dims line {
+  stroke: #b9a598;
+  stroke-width: 1;
+}
+
+.bbm-dims text {
+  font: 700 11px var(--font-sans);
+  fill: var(--muted);
+}
+
+.bbm-force {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.bbm-head--force {
+  fill: var(--accent);
+}
+
+.bbm-labels text {
+  font: 700 11.5px var(--font-sans);
+  fill: var(--text-2);
+  pointer-events: none;
+}
+
+.bbm-labels .bbm-labels__sub {
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: var(--muted);
+}
+
+/* Interactive demo */
+.bbd__layout {
+  margin-top: 1.5rem;
+}
+
+.bbd__canvas {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+}
+
+.bbd__svg {
+  min-width: 520px;
+}
+
+.bbd__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+
+.bbd__key {
+  display: inline-block;
+  width: 22px;
+  height: 4px;
+  margin-right: 0.45rem;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.bbd__key--elec {
+  background: var(--elec);
+}
+
+.bbd__key--rot {
+  background: var(--rot);
+}
+
+.bbd__key--force {
+  background: var(--accent);
+}
+
+.bbd__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.bbd__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.bbd__btn {
+  height: 40px;
+  font-size: 0.86rem;
+}
+
+button.btn:disabled,
+button.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bbd__labels {
+  height: 40px;
+}
+
+.bbd__status {
+  min-height: 3.4em;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  background: var(--bg-alt);
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
+
+.bbd__readout {
+  margin-top: 0.9rem;
+}
+
+.bbd__split {
+  margin-top: 1rem;
+}
+
+.bbd__split-head {
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.bbd__split-bar {
+  display: flex;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--peach);
+}
+
+.bbd__split-front,
+.bbd__split-rear {
+  display: flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.bbd__split-front {
+  padding-left: 0.85rem;
+  background: var(--accent);
+  color: #fff;
+}
+
+.bbd__split-rear {
+  flex: 1;
+  justify-content: flex-end;
+  padding-right: 0.85rem;
+  color: var(--text-2);
+}
+
+.bbd__parts-title {
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.bbd__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.bbd__info {
+  min-height: 4.6rem;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
+
+.bbd__info-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Architecture */
+.arch {
+  margin: 0;
+}
+
+.arch__frame {
+  overflow-x: auto;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-elev);
+}
+
+.arch__svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+}
+
+.arch-node {
+  cursor: pointer;
+}
+
+.arch-node rect {
+  fill: var(--bg-elev-2);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  transition: fill 0.2s var(--ease), stroke 0.2s var(--ease);
+}
+
+.arch-node--adjust rect {
+  stroke: #9cc0e8;
+}
+
+.arch-node--brake rect {
+  stroke: #e7a497;
+}
+
+.arch-node--both rect {
+  fill: var(--butter);
+  stroke: var(--text-2);
+  stroke-width: 2;
+}
+
+.arch-node.is-selected rect {
+  fill: #fff;
+  stroke-width: 3;
+}
+
+.arch-node--adjust.is-selected rect {
+  stroke: var(--elec);
+}
+
+.arch-node--brake.is-selected rect {
+  stroke: var(--accent);
+}
+
+.arch-node--both.is-selected rect {
+  stroke: var(--text);
+}
+
+.arch-label {
+  font: 800 12px var(--font-sans);
+  fill: var(--text);
+  pointer-events: none;
+}
+
+.arch-sub {
+  font: 600 10px var(--font-sans);
+  fill: var(--muted);
+}
+
+.arch-node .arch-sub {
+  pointer-events: none;
+}
+
+.arch-sub--fb {
+  fill: var(--elec);
+}
+
+.arch-lane {
+  font: 800 10.5px var(--font-sans);
+  letter-spacing: 0.06em;
+}
+
+.arch-lane--adjust {
+  fill: var(--elec);
+}
+
+.arch-lane--brake {
+  fill: var(--accent);
+}
+
+.arch-edge {
+  fill: none;
+  stroke-width: 2.25;
+}
+
+.arch-edge.elec,
+.arch-edge.fb {
+  stroke: var(--elec);
+}
+
+.arch-edge.fb {
+  stroke-dasharray: 5 4;
+}
+
+.arch-edge.rot {
+  stroke: var(--rot);
+}
+
+.arch-edge.force {
+  stroke: var(--accent);
+}
+
+.arch-head--elec,
+.arch-head--fb {
+  fill: var(--elec);
+}
+
+.arch-head--rot {
+  fill: var(--rot);
+}
+
+.arch-head--force {
+  fill: var(--accent);
+}
+
+.arch-feedback {
+  cursor: pointer;
+}
+
+.arch-feedback.is-selected .arch-edge {
+  stroke-width: 3.5;
+}
+
+.arch-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+}
+
+.is-dim {
+  opacity: 0.3;
+  transition: opacity 0.2s var(--ease);
+}
+
+.arch__controls {
+  margin-top: 1rem;
+}
+
+.arch__path-tag {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.arch .figure__caption {
+  margin-top: 0.75rem;
+}
+
+/* Control loop */
+.loop-sum {
+  fill: var(--bg-elev-2);
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+
+.dg-box--proposed {
+  fill: transparent;
+  stroke-dasharray: 5 4;
+}
+
+/* Schematic gallery and viewer */
+.schem {
+  display: grid;
+  gap: 1rem;
+}
+
+.schem__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.schem__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schem__thumb {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-elev);
+  text-align: left;
+  cursor: zoom-in;
+  transition: border-color 0.2s var(--ease);
+}
+
+.schem__thumb:hover {
+  border-color: var(--accent);
+}
+
+.schem__thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.schem__thumb-meta {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.schem__thumb-title {
+  font-weight: 800;
+}
+
+.schem__thumb-what {
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.schem-viewer {
+  --viewer-h: min(92vh, 900px);
+  width: min(1200px, 96vw);
+  max-width: none;
+  height: var(--viewer-h);
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.schem-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.schem-viewer::backdrop {
+  background: rgba(59, 47, 47, 0.65);
+}
+
+.schem-viewer.is-fullscreen {
+  --viewer-h: 100vh;
+  width: 100vw;
+  border-radius: 0;
+}
+
+.schem-viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.schem-viewer__title {
+  display: grid;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.schem-viewer__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.schem-viewer__tools .icon-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.schem-viewer__zoom {
+  min-width: 3rem;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.schem-viewer__stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+  cursor: zoom-in;
+  touch-action: none;
+}
+
+.schem-viewer__stage.is-zoomed {
+  cursor: grab;
+}
+
+.schem-viewer__stage.is-zoomed:active {
+  cursor: grabbing;
+}
+
+.schem-viewer__canvas {
+  position: relative;
+  transform-origin: center;
+}
+
+.schem-viewer__canvas img {
+  display: block;
+  max-width: min(1200px, 96vw);
+  max-height: calc(var(--viewer-h) - 240px);
+  user-select: none;
+}
+
+.schem-viewer.is-fullscreen .schem-viewer__canvas img {
+  max-width: 100vw;
+}
+
+.schem-viewer__pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px #fff;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.schem-viewer__nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  background: var(--bg-elev);
+}
+
+.schem-viewer__nav--prev {
+  left: 0.75rem;
+}
+
+.schem-viewer__nav--next {
+  right: 0.75rem;
+}
+
+.schem-viewer__caption {
+  max-height: 180px;
+  overflow: auto;
+  padding: 0.8rem 1rem 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+}
+
+.schem-viewer__caption dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.schem-viewer__caption dt {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.schem-viewer__caption dd {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.schem-viewer__notes {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.schem-viewer__hint {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  .bbd__svg {
+    min-width: 0;
+  }
+
+  .bbd__panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schem-viewer__caption dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .question-block {
+    align-items: flex-start;
+  }
+
+  .expand__summary {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+
+  .expand__meta {
+    order: -1;
+    flex-basis: auto;
+  }
+
+  .expand__title {
+    flex: 1 1 60%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bbm-wire.is-live,
+  .bbm-cable-core.is-turning {
+    animation: none;
+  }
+
+  .bbm-wire,
+  .bbm-box,
+  .bbm-btn,
+  .bbm-bar,
+  .bbm-motor,
+  .arch-node rect,
+  .is-dim,
+  .expand__title,
+  .expand__icon {
+    transition: none;
+  }
+}
+
+/* Code-drawn covers on project cards: fit the whole drawing in the card's media box. */
+.project-card__media .cover-visual {
+  height: 100%;
+  min-height: 0;
+  padding: 0.75rem;
+}
+
+.project-card__media .cover-visual > svg {
+  height: 100%;
+  max-height: 100%;
+}
+
+.project-card__media .cover-visual__label {
+  display: none;
+}
+
+/* Let wide drawings scroll inside their own frame instead of widening the page. */
+.bbd,
+.arch,
+.schem,
+.expand,
+.diagram-figure {
+  min-width: 0;
+}
